@@ -1,0 +1,191 @@
+import matplotlib.pyplot as plt
+
+# Day names
+days = {
+    1: "Monday",
+    2: "Tuesday",
+    3: "Wednesday",
+    4: "Thursday",
+    5: "Friday",
+    6: "Saturday",
+    7: "Sunday"
+}
+
+# Sample study sessions
+sessions = [
+    {"day": 1, "subject": "Python", "minutes": 45},
+    {"day": 1, "subject": "Math", "minutes": 60},
+    {"day": 2, "subject": "Python", "minutes": 50},
+    {"day": 2, "subject": "Physics", "minutes": 40},
+    {"day": 3, "subject": "Math", "minutes": 55},
+    {"day": 3, "subject": "Python", "minutes": 60},
+    {"day": 4, "subject": "Physics", "minutes": 45},
+    {"day": 5, "subject": "Math", "minutes": 50},
+    {"day": 6, "subject": "Python", "minutes": 70},
+    {"day": 7, "subject": "Physics", "minutes": 60}
+]
+
+
+# Add Study Session
+def add_session():
+    try:
+        day = int(input("Enter day (1-7): "))
+
+        if day not in days:
+            print("Invalid day!")
+            return
+
+        subject = input("Enter subject: ").strip()
+
+        if not subject:
+            print("Subject cannot be empty!")
+            return
+
+        minutes = int(input("Enter study minutes: "))
+
+        if minutes <= 0:
+            print("Minutes must be positive!")
+            return
+
+        sessions.append({
+            "day": day,
+            "subject": subject,
+            "minutes": minutes
+        })
+
+        print("Study session added successfully!")
+
+    except ValueError:
+        print("Please enter valid numbers!")
+
+
+# View Saved Sessions
+def view_sessions():
+    if not sessions:
+        print("No sessions available.")
+        return
+
+    print("\n--- Saved Study Sessions ---")
+
+    for i, s in enumerate(sessions, 1):
+        print(
+            i, days[s["day"]],
+            s["subject"],
+            str(s["minutes"]) + " minutes"
+        )
+
+
+# Weekly Summary
+def show_summary():
+    if not sessions:
+        print("No sessions available.")
+        return
+
+    total = sum(s["minutes"] for s in sessions)
+
+    print("\n--- Weekly Study Summary ---")
+    print("Total Study Time:", total, "minutes")
+    print("Total Hours:", f"{total / 60:.2f}")
+
+    subject_total = {}
+
+    for s in sessions:
+        subject = s["subject"]
+        subject_total[subject] = (
+            subject_total.get(subject, 0) + s["minutes"]
+        )
+
+    print("\nSubject-wise Study Time:")
+
+    for subject, minutes in subject_total.items():
+        print(subject, ":", minutes, "minutes")
+
+    print("\nDay-wise Study Time:")
+
+    for day in days:
+        daily_total = sum(
+            s["minutes"] for s in sessions
+            if s["day"] == day
+        )
+
+        print(days[day], ":", daily_total, "minutes")
+
+
+# Display Charts
+def display_charts():
+    if not sessions:
+        print("No data available for charts.")
+        return
+
+    daily_total = {}
+
+    for day in days:
+        daily_total[days[day]] = sum(
+            s["minutes"] for s in sessions
+            if s["day"] == day
+        )
+
+    subject_total = {}
+
+    for s in sessions:
+        subject = s["subject"]
+        subject_total[subject] = (
+            subject_total.get(subject, 0) + s["minutes"]
+        )
+
+    # Daily Study Chart
+    plt.figure(figsize=(9, 5))
+
+    plt.bar(daily_total.keys(), daily_total.values())
+
+    plt.title("Weekly Study Time")
+    plt.xlabel("Days")
+    plt.ylabel("Minutes Studied")
+    plt.xticks(rotation=30)
+    plt.tight_layout()
+
+    plt.show()
+
+    # Subject Study Chart
+    plt.figure(figsize=(8, 5))
+
+    plt.bar(subject_total.keys(), subject_total.values())
+
+    plt.title("Subject-wise Study Time")
+    plt.xlabel("Subjects")
+    plt.ylabel("Minutes Studied")
+    plt.tight_layout()
+
+    plt.show()
+
+
+# Main Menu
+while True:
+
+    print("\n===== STUDY TIME TRACKER =====")
+    print("1. Add Study Session")
+    print("2. View Saved Sessions")
+    print("3. Show Weekly Summary")
+    print("4. Display Charts")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_session()
+
+    elif choice == "2":
+        view_sessions()
+
+    elif choice == "3":
+        show_summary()
+
+    elif choice == "4":
+        display_charts()
+
+    elif choice == "5":
+        print("Thank you for using Study Time Tracker!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
