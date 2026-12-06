@@ -1,0 +1,64 @@
+import csv
+import os
+
+class StudySession:
+
+    def __init__(self, day, subject, minutes):
+        self.day = day
+        self.subject = subject
+        self.minutes = minutes
+
+
+FILE = "study_log.csv"
+
+
+def add_session():
+
+    day = int(input("Enter day (1-7): "))
+    subject = input("Enter subject: ")
+    minutes = int(input("Enter minutes studied: "))
+
+    if day < 1 or day > 7:
+        print("Invalid day!")
+        return
+
+    if minutes <= 0:
+        print("Minutes must be positive!")
+        return
+
+    session = StudySession(day, subject, minutes)
+
+    file_exists = os.path.exists(FILE)
+
+    with open(FILE, "a", newline="") as file:
+        writer = csv.writer(file)
+
+        if not file_exists:
+            writer.writerow(["day", "subject", "minutes"])
+
+        writer.writerow([
+            session.day,
+            session.subject,
+            session.minutes
+        ])
+
+    print("Study session added successfully!")
+
+
+def view_sessions():
+
+    try:
+        with open(FILE, "r") as file:
+            reader = csv.reader(file)
+
+            print("\nSaved Study Sessions:")
+
+            for row in reader:
+                print(row)
+
+    except FileNotFoundError:
+        print("CSV file not found!")
+
+
+add_session()
+view_sessions()

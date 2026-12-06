@@ -1,0 +1,49 @@
+import pandas as pd
+import os
+
+FILE = "study_log.csv"
+
+
+def test_valid_entry():
+
+    try:
+        day = 1
+        subject = "Python"
+        minutes = 45
+
+        if minutes <= 0:
+            raise ValueError("Minutes must be positive.")
+
+        print("Valid entry successful!")
+
+    except ValueError as e:
+        print("Error:", e)
+
+
+def test_invalid_minutes():
+
+    try:
+        minutes = -10
+
+        if minutes <= 0:
+            raise ValueError(
+                "Minutes must be a positive integer."
+            )
+
+    except ValueError as e:
+        print("Error:", e)
+
+
+def test_missing_csv():
+
+    try:
+        df = pd.read_csv("missing.csv")
+        print(df)
+
+    except FileNotFoundError:
+        print("Error: CSV file not found.")
+
+
+test_valid_entry()
+test_invalid_minutes()
+test_missing_csv()

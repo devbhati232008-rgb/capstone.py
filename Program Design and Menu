@@ -1,0 +1,35 @@
+def main():
+
+    while True:
+
+        print("\n===== STUDY TIME TRACKER =====")
+        print("1. Add Study Session")
+        print("2. View Saved Sessions")
+        print("3. Show Study Summary")
+        print("4. Display Charts")
+        print("5. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            add_session()
+
+        elif choice == "2":
+            view_sessions()
+
+        elif choice == "3":
+            study_summary()
+
+        elif choice == "4":
+            display_charts()
+
+        elif choice == "5":
+            print("Thank you for using Study Time Tracker!")
+            break
+
+        else:
+            print("Invalid choice. Try again.")
+
+
+if __name__ == "__main__":
+    main()
